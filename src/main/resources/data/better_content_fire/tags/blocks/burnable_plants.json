@@ -1,0 +1,1293 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "aether:berry_bush",
+      "required": false
+    },
+    {
+      "id": "aether:enchanted_aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "aether:golden_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "aether:potted_berry_bush",
+      "required": false
+    },
+    {
+      "id": "aether:potted_golden_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "aether:potted_purple_flower",
+      "required": false
+    },
+    {
+      "id": "aether:potted_skyroot_sapling",
+      "required": false
+    },
+    {
+      "id": "aether:potted_white_flower",
+      "required": false
+    },
+    {
+      "id": "aether:purple_flower",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_sapling",
+      "required": false
+    },
+    {
+      "id": "aether:white_flower",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:blue_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:green_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:potted_blue_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:potted_green_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:potted_purple_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:potted_red_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:purple_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:red_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:sourceberry_bush",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:whirlisprig_flower",
+      "required": false
+    },
+    {
+      "id": "dtarsnouveau:blue_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtarsnouveau:green_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtarsnouveau:purple_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtarsnouveau:red_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtarsnouveau:yellow_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:aspen_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:blue_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:cedar_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:coconut_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:fir_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:ghaf_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:joshua_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:larch_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:mahogany_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:olive_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:palo_verde_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:pink_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:purple_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:redwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:rooty_red_moss_block",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:saxaul_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:sugi_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:white_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:willow_sapling",
+      "required": false
+    },
+    {
+      "id": "dtnatures_spirit:yellow_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "dtquark:ancient_sapling",
+      "required": false
+    },
+    {
+      "id": "dtquark:fiery_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtquark:frosty_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtquark:glow_shroom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtquark:serene_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtquark:sunny_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtquark:warm_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:acacia_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:apple_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:azalea_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:birch_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:cherry_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:cocoa_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:crimson_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:dark_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:jungle_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:mangrove_roots",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:mangrove_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:mega_crimson_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:mega_jungle_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:mega_spruce_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:mega_warped_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:oak_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:potted_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:rooty_grass_block",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:rooty_mangrove_aerial_roots",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:rooty_moss",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:rooty_moss_block",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:spruce_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:swamp_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:tall_birch_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:warped_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictreesplus:brown_mushroom_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictreesplus:pillar_cactus_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictreesplus:pipe_cactus_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictreesplus:red_mushroom_sapling",
+      "required": false
+    },
+    {
+      "id": "dynamictreesplus:saguaro_cactus_sapling",
+      "required": false
+    },
+    {
+      "id": "fallout_wastelands_:wasteland_dried_grass",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice_bag",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice_bale",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice_roll_medley_block",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sandy_shrub",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:straw_bale",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_carrots",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_potatoes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_rice",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:acacia_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:azalea_flower_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:azalea_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:birch_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:cherry_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:dark_oak_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:dune_grass",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flowering_azalea_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:frosty_fern",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:frosty_grass",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:ivy",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:jungle_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:mangrove_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:moss",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:oak_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:rooted_grass_block",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:spruce_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:aspen_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:beach_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:blue_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:blue_wisteria_vines",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cattail",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cedar_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:coconut_sprout",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:coconut_thatch",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:evergreen_thatch",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:fir_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:flaxen_fern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:frigid_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:ghaf_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:joshua_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:larch_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:large_flaxen_fern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:large_lush_fern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:lotus_flower",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:lush_fern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:mahogany_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:melic_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:oat_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:olive_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:palo_verde_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:pink_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:pink_wisteria_vines",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_aspen_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_beach_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_blue_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_cedar_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_fir_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_flaxen_fern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_frigid_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_ghaf_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_joshua_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_larch_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_lush_fern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_mahogany_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_melic_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_oat_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_olive_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_palo_verde_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_pink_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_purple_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_redwood_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_saxaul_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_scorched_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_sedge_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_shiitake_mushroom",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_sugi_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_tiger_lily",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_white_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_willow_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:potted_yellow_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:purple_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:purple_wisteria_vines",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:red_moss_block",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:redwood_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:saxaul_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:scorched_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sedge_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:shiitake_mushroom",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sugi_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:tall_beach_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:tall_frigid_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:tall_melic_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:tall_oat_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:tall_scorched_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:tall_sedge_grass",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:tiger_lily",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:white_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:white_wisteria_vines",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:willow_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:willow_vines",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:xeric_thatch",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:yellow_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:ancient_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:azalea_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:azalea_hedge",
+      "required": false
+    },
+    {
+      "id": "quark:azalea_ladder",
+      "required": false
+    },
+    {
+      "id": "quark:azalea_post",
+      "required": false
+    },
+    {
+      "id": "quark:blossom_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:blossom_ladder",
+      "required": false
+    },
+    {
+      "id": "quark:blossom_post",
+      "required": false
+    },
+    {
+      "id": "quark:blue_blossom_hedge",
+      "required": false
+    },
+    {
+      "id": "quark:blue_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:cut_vine",
+      "required": false
+    },
+    {
+      "id": "quark:flowering_azalea_hedge",
+      "required": false
+    },
+    {
+      "id": "quark:lavender_blossom_hedge",
+      "required": false
+    },
+    {
+      "id": "quark:lavender_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:orange_blossom_hedge",
+      "required": false
+    },
+    {
+      "id": "quark:orange_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:potted_ancient_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:potted_beetroot",
+      "required": false
+    },
+    {
+      "id": "quark:potted_blue_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:potted_cave_vines",
+      "required": false
+    },
+    {
+      "id": "quark:potted_cocoa_bean",
+      "required": false
+    },
+    {
+      "id": "quark:potted_grass",
+      "required": false
+    },
+    {
+      "id": "quark:potted_large_fern",
+      "required": false
+    },
+    {
+      "id": "quark:potted_lavender_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:potted_orange_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:potted_red_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:potted_sugar_cane",
+      "required": false
+    },
+    {
+      "id": "quark:potted_tall_grass",
+      "required": false
+    },
+    {
+      "id": "quark:potted_twisting_vines",
+      "required": false
+    },
+    {
+      "id": "quark:potted_vine",
+      "required": false
+    },
+    {
+      "id": "quark:potted_weeping_vines",
+      "required": false
+    },
+    {
+      "id": "quark:potted_wheat",
+      "required": false
+    },
+    {
+      "id": "quark:potted_yellow_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:red_blossom_hedge",
+      "required": false
+    },
+    {
+      "id": "quark:red_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_azalea_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_blossom_post",
+      "required": false
+    },
+    {
+      "id": "quark:sugar_cane_block",
+      "required": false
+    },
+    {
+      "id": "quark:thatch",
+      "required": false
+    },
+    {
+      "id": "quark:yellow_blossom_hedge",
+      "required": false
+    },
+    {
+      "id": "quark:yellow_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_vanilla_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_vanilla_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_vanilla_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_vanilla_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_blood_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_blood_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_earth_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_earth_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_ender_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_ender_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_ichor_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_ichor_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_sky_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_sky_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_vanilla_slime_grass",
+      "required": false
+    },
+    {
+      "id": "the_flesh_that_hates:flesh_grass",
+      "required": false
+    },
+    {
+      "id": "the_flesh_that_hates:flesh_sapling",
+      "required": false
+    },
+    {
+      "id": "the_flesh_that_hates:flesh_small_grass",
+      "required": false
+    },
+    {
+      "id": "the_flesh_that_hates:flesh_spike_grass",
+      "required": false
+    },
+    {
+      "id": "twilightforest:canopy_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:clover_patch",
+      "required": false
+    },
+    {
+      "id": "twilightforest:darkwood_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:huge_lily_pad",
+      "required": false
+    },
+    {
+      "id": "twilightforest:huge_water_lily",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mangrove_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mining_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:moss_patch",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_canopy_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_darkwood_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_hollow_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_mangrove_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_mining_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_rainbow_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_sorting_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_time_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_transformation_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:potted_twilight_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:rainbow_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:sorting_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:time_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:transformation_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:twilight_oak_sapling",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "aether:enchanted_aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "dtaether:rooty_aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "dtaether:rooty_enchanted_aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "dtaether:rooty_frozen_aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:rooty_grass_block",
+      "required": false
+    },
+    {
+      "id": "fallout_wastelands_:wastelandgrassblock",
+      "required": false
+    },
+    {
+      "id": "goety:chorus_grass_block",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:grassy_earthen_clay",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:grassy_permafrost",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:grassy_sandy_dirt",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:grassy_silt",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:rooted_grass_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:grass_block",
+      "required": false
+    },
+    {
+      "id": "unearthed:beige_limestone_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:conglomerate_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:dolomite_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:gabbro_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:granodiorite_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:grey_limestone_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:kimberlite_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:limestone_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:mudstone_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:overgrown_andesite",
+      "required": false
+    },
+    {
+      "id": "unearthed:overgrown_diorite",
+      "required": false
+    },
+    {
+      "id": "unearthed:overgrown_granite",
+      "required": false
+    },
+    {
+      "id": "unearthed:phyllite_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:quartzite_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:rhyolite_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:sandstone_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:siltstone_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:slate_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:stone_grassy_regolith",
+      "required": false
+    },
+    {
+      "id": "unearthed:white_granite_grassy_regolith",
+      "required": false
+    }
+  ]
+}
