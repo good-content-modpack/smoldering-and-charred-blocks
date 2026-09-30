@@ -1,4 +1,4 @@
-package com.bettercontent.fire;
+package com.bettercontent.betterwildfire;
 
 import java.util.HashMap;
 import java.util.Map;

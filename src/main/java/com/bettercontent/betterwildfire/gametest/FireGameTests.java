@@ -1,9 +1,9 @@
-package com.bettercontent.fire.gametest;
+package com.bettercontent.betterwildfire.gametest;
 
-import com.bettercontent.fire.FireBlocks;
-import com.bettercontent.fire.FireEvents;
-import com.bettercontent.fire.GroundMemory;
-import com.bettercontent.fire.DynamicTreeFire;
+import com.bettercontent.betterwildfire.FireBlocks;
+import com.bettercontent.betterwildfire.FireEvents;
+import com.bettercontent.betterwildfire.GroundMemory;
+import com.bettercontent.betterwildfire.DynamicTreeFire;
 import com.ferreusveritas.dynamictrees.api.TreeHelper;
 import com.ferreusveritas.dynamictrees.entity.FallingTreeEntity;
 import com.ferreusveritas.dynamictrees.tree.species.Species;
@@ -22,7 +22,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 @PrefixGameTestTemplate(false)
 public final class FireGameTests {
-    @GameTest(templateNamespace = "better_content_fire", template = "empty", timeoutTicks = 200)
+    @GameTest(templateNamespace = "better_wildfire", template = "empty", timeoutTicks = 200)
     public static void grassBurnsAndRemembersBareDirt(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
         helper.getLevel().setBlockAndUpdate(pos, Blocks.GRASS_BLOCK.defaultBlockState());
@@ -37,7 +37,7 @@ public final class FireGameTests {
         helper.succeed();
     }
 
-    @GameTest(templateNamespace = "better_content_fire", template = "empty", timeoutTicks = 200)
+    @GameTest(templateNamespace = "better_wildfire", template = "empty", timeoutTicks = 200)
     public static void stairKeepsDirectionAndInventoryIsProtected(GameTestHelper helper) {
         BlockPos stairPos = helper.absolutePos(new BlockPos(2, 2, 2));
         helper.getLevel().setBlockAndUpdate(stairPos,
@@ -54,7 +54,7 @@ public final class FireGameTests {
         helper.succeed();
     }
 
-    @GameTest(templateNamespace = "better_content_fire", template = "empty", timeoutTicks = 200)
+    @GameTest(templateNamespace = "better_wildfire", template = "empty", timeoutTicks = 200)
     public static void fixtureModWoodUsesNormalizedSolid(GameTestHelper helper) {
         var fixture = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("fire_fixture", "violet_wood"));
         if (fixture == null || fixture == Blocks.AIR) helper.fail("fixture mod did not load");
@@ -67,7 +67,7 @@ public final class FireGameTests {
         helper.succeed();
     }
 
-    @GameTest(templateNamespace = "better_content_fire", template = "empty", timeoutTicks = 200)
+    @GameTest(templateNamespace = "better_wildfire", template = "empty", timeoutTicks = 200)
     public static void doorBurnsAsOneTwoBlockShape(GameTestHelper helper) {
         BlockPos lower = helper.absolutePos(new BlockPos(5, 2, 5));
         helper.getLevel().setBlock(lower.below(), Blocks.STONE.defaultBlockState(), 3);
@@ -92,7 +92,7 @@ public final class FireGameTests {
         helper.succeed();
     }
 
-    @GameTest(templateNamespace = "better_content_fire", template = "empty", timeoutTicks = 300)
+    @GameTest(templateNamespace = "better_wildfire", template = "empty", timeoutTicks = 300)
     public static void dynamicTreeFireCreatesFallingTree(GameTestHelper helper) {
         if (!ModList.get().isLoaded("dynamictrees")) { helper.succeed(); return; }
         Species species = Species.REGISTRY.getAll().stream()

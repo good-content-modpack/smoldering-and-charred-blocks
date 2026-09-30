@@ -1,4 +1,4 @@
-package com.bettercontent.fire;
+package com.bettercontent.betterwildfire;
 
 import com.ferreusveritas.dynamictrees.api.TreeHelper;
 import com.ferreusveritas.dynamictrees.tree.species.Species;

@@ -1,4 +1,4 @@
-package com.bettercontent.fire;
+package com.bettercontent.betterwildfire;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -39,14 +39,14 @@ public final class GeneratedAssets {
     }
     public static void registerPack(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
-        Path root = FMLPaths.GAMEDIR.get().resolve("cache/better-content-fire/generated-assets");
+        Path root = FMLPaths.GAMEDIR.get().resolve("cache/better-wildfire/generated-assets");
         try {
             generate(root);
         } catch (IOException exception) {
-            throw new IllegalStateException("Unable to build Better Content Fire resources", exception);
+            throw new IllegalStateException("Unable to build Better Wildfire resources", exception);
         }
         event.addRepositorySource(output -> {
-            Pack pack = Pack.readMetaAndCreate("better_content_fire:generated",
+            Pack pack = Pack.readMetaAndCreate("better_wildfire:generated",
                     Component.literal("Generated burnt block models"), true,
                     id -> new PathPackResources(id, root, false),
                     PackType.CLIENT_RESOURCES, Pack.Position.TOP, PackSource.BUILT_IN);
@@ -57,7 +57,7 @@ public final class GeneratedAssets {
 
     static void generate(Path root) throws IOException {
         write(root.resolve("pack.mcmeta"), "{\"pack\":{\"pack_format\":15,\"description\":\"Generated burnt block models\"}}");
-        Path assets = root.resolve("assets/better_content_fire");
+        Path assets = root.resolve("assets/better_wildfire");
         for (FireBlocks.Shape shape : FireBlocks.Shape.values()) {
             String name = shape.name().toLowerCase(Locale.ROOT);
             for (boolean smoldering : new boolean[] {true, false}) {
@@ -72,13 +72,13 @@ public final class GeneratedAssets {
                     default -> id;
                 };
                 write(assets.resolve("models/item/" + id + ".json"), itemParent == null
-                        ? "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"better_content_fire:block/" + id + "\"}}"
-                        : "{\"parent\":\"better_content_fire:block/" + itemParent + "\"}");
+                        ? "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"better_wildfire:block/" + id + "\"}}"
+                        : "{\"parent\":\"better_wildfire:block/" + itemParent + "\"}");
             }
         }
-        write(assets.resolve("lang/en_us.json"), "{\"block.better_content_fire.burnt_ground\":\"Burnt Ground\","
-                + "\"block.better_content_fire.smoldering_ground\":\"Smoldering Ground\"}");
-        if (Boolean.getBoolean("better_content_fire.visualHarness")) {
+        write(assets.resolve("lang/en_us.json"), "{\"block.better_wildfire.burnt_ground\":\"Burnt Ground\","
+                + "\"block.better_wildfire.smoldering_ground\":\"Smoldering Ground\"}");
+        if (Boolean.getBoolean("better_wildfire.visualHarness")) {
             Path fixture = root.resolve("assets/fire_fixture");
             write(fixture.resolve("blockstates/violet_wood.json"),
                     "{\"variants\":{\"\":{\"model\":\"fire_fixture:block/violet_wood\"}}}");
@@ -88,7 +88,7 @@ public final class GeneratedAssets {
     }
 
     private static void model(Path assets, String id, FireBlocks.Shape shape) throws IOException {
-        String texture = "better_content_fire:block/" + id;
+        String texture = "better_wildfire:block/" + id;
         if (shape == FireBlocks.Shape.GROUND || shape == FireBlocks.Shape.SOLID || shape == FireBlocks.Shape.LEAVES) {
             write(assets.resolve("models/block/" + id + ".json"),
                     "{\"parent\":\"minecraft:block/cube_all\",\"textures\":{\"all\":\"" + texture + "\"}}");
@@ -121,10 +121,10 @@ public final class GeneratedAssets {
         if (shape != FireBlocks.Shape.GROUND && shape != FireBlocks.Shape.SOLID) {
             String template = template(shape);
             json = vanilla("blockstates/" + template + ".json")
-                    .replace("minecraft:block/oak_planks", "better_content_fire:block/" + id + "_double")
-                    .replace("minecraft:block/" + template, "better_content_fire:block/" + id);
+                    .replace("minecraft:block/oak_planks", "better_wildfire:block/" + id + "_double")
+                    .replace("minecraft:block/" + template, "better_wildfire:block/" + id);
         } else {
-            json = "{\"variants\":{\"\":{\"model\":\"better_content_fire:block/" + id + "\"}}}";
+            json = "{\"variants\":{\"\":{\"model\":\"better_wildfire:block/" + id + "\"}}}";
         }
         write(assets.resolve("blockstates/" + id + ".json"), json);
     }

@@ -1,6 +1,6 @@
-package com.bettercontent.fire;
+package com.bettercontent.betterwildfire;
 
-import com.bettercontent.fire.gametest.FireGameTests;
+import com.bettercontent.betterwildfire.gametest.FireGameTests;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -10,7 +10,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(BetterContentFire.ID)
 public final class BetterContentFire {
-    public static final String ID = "better_content_fire";
+    public static final String ID = "better_wildfire";
 
     public BetterContentFire() {
         var modBus = FMLJavaModLoadingContext.get().getModEventBus();

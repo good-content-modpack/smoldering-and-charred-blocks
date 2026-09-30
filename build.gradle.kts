@@ -34,7 +34,7 @@ minecraft {
         create("visualHarness") {
             parent(baseClient)
             workingDirectory(project.file("run-visual-harness"))
-            property("better_content_fire.visualHarness", "true")
+            property("better_wildfire.visualHarness", "true")
             args("--width", "1600", "--height", "900")
             mods { create("fire_fixture") { source(fixture) } }
         }
@@ -70,7 +70,7 @@ val stageRuntimeJar by tasks.registering(Copy::class) {
     dependsOn(tasks.named("reobfJar"))
     from(layout.buildDirectory.file("reobfJar/output.jar"))
     into(layout.buildDirectory.dir("libs"))
-    rename { "better-content-fire-$modVersion.jar" }
+    rename { "better-wildfire-$modVersion.jar" }
 }
 tasks.named("assemble") { dependsOn(stageRuntimeJar) }
 tasks.register("verifyFast") { group = "verification"; dependsOn(tasks.named("check")) }

@@ -1,4 +1,4 @@
-package com.bettercontent.firefixture;
+package com.bettercontent.betterwildfirefixture;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

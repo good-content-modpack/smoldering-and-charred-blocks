@@ -7,4 +7,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "better-content-fire"
+rootProject.name = "better-wildfire"

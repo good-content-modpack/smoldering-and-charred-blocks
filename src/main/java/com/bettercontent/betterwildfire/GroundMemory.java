@@ -1,4 +1,4 @@
-package com.bettercontent.fire;
+package com.bettercontent.betterwildfire;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

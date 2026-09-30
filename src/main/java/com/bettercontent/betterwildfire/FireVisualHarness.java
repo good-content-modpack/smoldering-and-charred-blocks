@@ -1,4 +1,4 @@
-package com.bettercontent.fire;
+package com.bettercontent.betterwildfire;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -44,7 +44,7 @@ public final class FireVisualHarness {
 
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !Boolean.getBoolean("better_content_fire.visualHarness")) return;
+        if (event.phase != TickEvent.Phase.END || !Boolean.getBoolean("better_wildfire.visualHarness")) return;
         Minecraft minecraft = Minecraft.getInstance();
         if (!creating) {
             if (minecraft.screen != null && ++menuTicks > 40) {
