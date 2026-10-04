@@ -94,7 +94,7 @@ public final class FireGameTests {
 
     @GameTest(templateNamespace = "better_wildfire", template = "empty", timeoutTicks = 300)
     public static void dynamicTreeFireCreatesFallingTree(GameTestHelper helper) {
-        if (!ModList.get().isLoaded("dynamictrees")) { helper.succeed(); return; }
+        if (!ModList.get().isLoaded("dynamictrees")) { helper.fail("Required Dynamic Trees fixture is missing"); return; }
         Species species = Species.REGISTRY.getAll().stream()
                 .filter(candidate -> candidate.getRegistryName() != null &&
                         candidate.getRegistryName().getPath().equals("oak"))
