@@ -5,3 +5,13 @@ license="MIT"
 modId="fire_fixture"
 version="1.0.0"
 displayName="Fire Test Fixture"
+
+# The fixture's narrow guide-recipe correction must override Dynamic Trees' data.
+# This declaration affects the nonshipping fixture only; production dependencies
+# remain unchanged and the actual test artifact stays pinned in Gradle.
+[[dependencies.fire_fixture]]
+modId="dynamictrees"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

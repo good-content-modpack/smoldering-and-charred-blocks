@@ -77,7 +77,8 @@ public final class GeneratedAssets {
             }
         }
         write(assets.resolve("lang/en_us.json"), "{\"block.better_wildfire.burnt_ground\":\"Burnt Ground\","
-                + "\"block.better_wildfire.smoldering_ground\":\"Smoldering Ground\"}");
+                + "\"block.better_wildfire.smoldering_ground\":\"Smoldering Ground\","
+                + "\"block.better_wildfire.source_remnant\":\"Charred Remnant\"}");
         if (Boolean.getBoolean("better_wildfire.visualHarness")) {
             Path fixture = root.resolve("assets/fire_fixture");
             write(fixture.resolve("blockstates/violet_wood.json"),

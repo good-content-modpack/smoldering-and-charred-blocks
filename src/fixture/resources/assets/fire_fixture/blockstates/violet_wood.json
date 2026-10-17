@@ -1,1 +1,1 @@
-{"variants":{"":{"model":"minecraft:block/oak_planks"}}}
+{"variants":{"": [{"model":"fire_fixture:block/violet_wood","weight":1},{"model":"minecraft:block/oak_planks","weight":3}]}}

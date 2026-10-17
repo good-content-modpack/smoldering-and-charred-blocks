@@ -3,4 +3,6 @@ build/
 run/
 run-gametest/
 run-visual-harness/
+run-source-visual/
+logs/
 *.iml

@@ -18,8 +18,6 @@ public final class BetterContentFire {
         FireBlocks.ITEMS.register(modBus);
         FireBlocks.BLOCK_ENTITIES.register(modBus);
         modBus.addListener(this::registerTests);
-        modBus.addListener(GeneratedAssets::registerPack);
-        modBus.addListener(GeneratedAssets::registerRenderLayers);
         MinecraftForge.EVENT_BUS.register(FireEvents.class);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, FireConfig.SPEC);
     }

@@ -40,6 +40,10 @@ public final class FireBlocks {
         }
     }
 
+    public static final RegistryObject<Block> REMNANT = BLOCKS.register("source_remnant", RemnantBlock::new);
+    public static final RegistryObject<BlockEntityType<RemnantMemory>> REMNANT_MEMORY = BLOCK_ENTITIES.register(
+            "source_remnant", () -> BlockEntityType.Builder.of(RemnantMemory::new, REMNANT.get()).build(null));
+
     public static final RegistryObject<BlockEntityType<GroundMemory>> GROUND_MEMORY = BLOCK_ENTITIES.register(
             "ground_memory", () -> BlockEntityType.Builder.of(GroundMemory::new,
                     SMOLDERING.get(Shape.GROUND).get(), BURNT.get(Shape.GROUND).get()).build(null));
