@@ -92,7 +92,9 @@ public final class CharredSpriteSource implements SpriteSource {
         return new ResourceMetadata() {
             @Override
             public <T> Optional<T> getSection(MetadataSectionSerializer<T> serializer) {
-                return serializer == ForgeTextureMetadata.SERIALIZER ? Optional.empty() : metadata.getSection(serializer);
+                // Fusion also supplies a source-specific loader and shared non-pixel placeholders.
+                return serializer == ForgeTextureMetadata.SERIALIZER || "fusion".equals(serializer.getMetadataSectionName())
+                        ? Optional.empty() : metadata.getSection(serializer);
             }
         };
     }
