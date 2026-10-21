@@ -7,6 +7,8 @@ its implementation and local fixtures. Read [local instructions](AGENTS.md) and 
 [shared policy index](../../better-content-modpack/docs/README.md). Source verification is not
 pack deployment or exact-pack acceptance.
 
+See [bounded playtest observations](docs/playtest-observations.md) for native conversion/result diagnostics.
+
 ## Burning and remnants
 
 Vanilla still owns fire ignition, spread, weather checks, extinguishing and its consumption

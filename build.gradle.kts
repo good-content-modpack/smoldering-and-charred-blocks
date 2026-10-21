@@ -97,6 +97,7 @@ val stageRuntimeJar by tasks.registering(Copy::class) {
 tasks.named("assemble") { dependsOn(stageRuntimeJar) }
 tasks.register("verifyFast") { group = "verification"; dependsOn(tasks.named("check")) }
 tasks.register("verifyFull") { group = "verification"; dependsOn(tasks.named("verifyFast"), tasks.named("runGameTestServer")) }
+apply(from = "gradle/native-gametest-fixture.gradle")
 val syncGameTestStructures by tasks.registering(Copy::class) {
     from("src/main/resources/gameteststructures")
     into("run-gametest/gameteststructures")

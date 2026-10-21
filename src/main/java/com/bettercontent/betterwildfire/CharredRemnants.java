@@ -1,5 +1,8 @@
 package com.bettercontent.betterwildfire;
 
+import com.bettercontent.betterwildfire.diagnostics.FeatureObservation;
+import com.bettercontent.betterwildfire.diagnostics.RuntimeDiagnostics;
+
 import com.ferreusveritas.dynamictrees.block.branch.BranchBlock;
 import com.ferreusveritas.dynamictrees.block.DynamicSaplingBlock;
 import com.ferreusveritas.dynamictrees.block.FruitBlock;
@@ -95,9 +98,13 @@ public final class CharredRemnants {
     }
 
     public static boolean tryChar(ServerLevel level, BlockPos pos) {
-        if (!level.hasChunkAt(pos)) return false;
+        if (!level.hasChunkAt(pos)) {
+            FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.DEFERRED_UNLOADED); return false;
+        }
         BlockState source = level.getBlockState(pos);
-        if (!supports(source, level, pos)) return false;
+        if (!supports(source, level, pos)) {
+            FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.REJECTED_SOURCE); return false;
+        }
         BlockState target = FireBlocks.REMNANT.get().defaultBlockState()
                 .setValue(RemnantBlock.SMOLDERING, true)
                 .setValue(BlockStateProperties.WATERLOGGED,
@@ -105,14 +112,18 @@ public final class CharredRemnants {
                                 && source.getValue(BlockStateProperties.WATERLOGGED));
         // No destroyBlock, onCaughtFire, source loot or source block entity transfer.
         // Store before notifying neighbours so collision/support queries see the original geometry.
-        if (!level.setBlock(pos, target, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) return false;
+        if (!level.setBlock(pos, target, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) {
+            FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.REJECTED_WRITE); return false;
+        }
         if (!(level.getBlockEntity(pos) instanceof RemnantMemory memory)) {
+            FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.ABORTED_MEMORY);
             throw new IllegalStateException("Charred remnant is missing its source memory at " + pos);
         }
         memory.setSource(source);
         level.sendBlockUpdated(pos, target, target, Block.UPDATE_CLIENTS);
         level.updateNeighborsAt(pos, target.getBlock());
         level.scheduleTick(pos, target.getBlock(), FireConfig.SMOLDER_TICKS.get());
+        FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.COMMITTED);
         return true;
     }
 }

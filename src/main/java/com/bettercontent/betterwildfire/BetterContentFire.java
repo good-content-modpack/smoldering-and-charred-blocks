@@ -13,6 +13,7 @@ public final class BetterContentFire {
     public static final String ID = "better_wildfire";
 
     public BetterContentFire() {
+        com.bettercontent.betterwildfire.diagnostics.RuntimeDiagnostics.initialize();
         var modBus = FMLJavaModLoadingContext.get().getModEventBus();
         FireBlocks.BLOCKS.register(modBus);
         FireBlocks.ITEMS.register(modBus);
