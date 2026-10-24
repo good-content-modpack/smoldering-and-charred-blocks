@@ -1,10 +1,9 @@
 # Better Wildfire
 
-## Scope and authority
+## Scope
 
 Forge 1.20.1 source-derived charring for common vanilla-model burnables. This repository owns
-its implementation and local fixtures. Read [local instructions](AGENTS.md) and the
-[shared policy index](../../better-content-modpack/docs/README.md). Source verification is not
+its implementation and local fixtures.  Source verification is not
 pack deployment or exact-pack acceptance.
 
 See [bounded playtest observations](docs/playtest-observations.md) for native conversion/result diagnostics.
@@ -109,4 +108,11 @@ Fixture resources include pack metadata, a protected-tag positive control and a 
 Dynamic Trees guide conditional recipe for an upstream malformed empty recipe entry. The fixture
 loads after Dynamic Trees so that correction wins. None of those fixture resources ship in the
 production JAR.
-Generated worlds, captures, logs and build outputs follow the shared disposable-data policy.
+
+## Feature boundaries
+
+Native consumption hooks target Forge-added `tryCatchFire`/`onCaughtFire` names with
+`remap=false`; client-only hooks suppress normal fire presentation, not simulation.
+Keep existing generic block IDs for saved worlds. New conversions use source-state remnants.
+Never use a generic flower/oak model as a source-derived rendering fallback. Preserve block
+entities/protected sources; Dynamic Trees and nonstandard render/model-data integration are deferred.
