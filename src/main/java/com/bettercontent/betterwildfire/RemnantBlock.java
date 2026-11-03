@@ -47,7 +47,17 @@ public final class RemnantBlock extends BaseEntityBlock implements SimpleWaterlo
     }
 
     public static BlockState source(BlockGetter world, BlockPos pos) {
-        return world.getBlockEntity(pos) instanceof RemnantMemory memory
+        // Shape queries can run from another mod's ChunkEvent.Load/Unload callback while
+        // the chunk is still being promoted or saved. A ServerLevel block-entity lookup
+        // requests the chunk again and can deadlock the server during world shutdown.
+        BlockEntity entity;
+        if (world instanceof ServerLevel level) {
+            var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+            entity = chunk == null ? null : chunk.getBlockEntity(pos);
+        } else {
+            entity = world.getBlockEntity(pos);
+        }
+        return entity instanceof RemnantMemory memory
                 ? memory.source() : Blocks.AIR.defaultBlockState();
     }
 
