@@ -101,6 +101,17 @@ public final class FireGameTests {
         if (net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(shape,
                 helper.getLevel().getBlockState(pos).getCollisionShape(helper.getLevel(), pos),
                 net.minecraft.world.phys.shapes.BooleanOp.NOT_SAME)) helper.fail("collision changed");
+        // The source-state memory and replacement's fluid must agree for waterlogged geometry.
+        BlockPos wet = pos.east(2);
+        BlockState wetSource = source.setValue(BlockStateProperties.WATERLOGGED, true);
+        helper.getLevel().setBlock(wet, wetSource, Block.UPDATE_ALL);
+        if (!FireEvents.tryIgnite(helper.getLevel(), wet)) helper.fail("waterlogged stair did not convert");
+        remnant(helper, wet, wetSource);
+        BlockState wetRemnant = helper.getLevel().getBlockState(wet);
+        if (!wetRemnant.getValue(BlockStateProperties.WATERLOGGED)
+                || !wetRemnant.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) {
+            helper.fail("waterlogged source lost its fluid");
+        }
         helper.succeed();
     }
 
