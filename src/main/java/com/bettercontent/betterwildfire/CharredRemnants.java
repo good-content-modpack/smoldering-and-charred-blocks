@@ -65,6 +65,13 @@ public final class CharredRemnants {
     }
 
     private static boolean combustible(BlockState state, BlockGetter world, BlockPos pos) {
+        // A waterlogged wooden slab/stair retains its combustible material even when
+        // Forge reports zero in-state flammability because water occupies the shape.
+        if (state.hasProperty(BlockStateProperties.WATERLOGGED)
+                && state.getValue(BlockStateProperties.WATERLOGGED)
+                && (state.getBlock() instanceof SlabBlock || state.getBlock() instanceof StairBlock)) {
+            return combustible(state.setValue(BlockStateProperties.WATERLOGGED, false), world, pos);
+        }
         if (state.is(GROUND) || state.is(PLANTS) || state.getBlock() instanceof GrassBlock
                 || ((state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock)
                         && state.ignitedByLava())) return true;
