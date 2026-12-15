@@ -110,98 +110,6 @@
       "required": false
     },
     {
-      "id": "dtnatures_spirit:aspen_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:blue_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:cedar_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:coconut_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:cypress_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:fir_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:ghaf_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:joshua_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:larch_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:mahogany_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:olive_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:orange_maple_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:palo_verde_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:pink_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:purple_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:red_maple_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:redwood_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:rooty_red_moss_block",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:saxaul_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:sugi_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:white_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:willow_sapling",
-      "required": false
-    },
-    {
-      "id": "dtnatures_spirit:yellow_maple_sapling",
-      "required": false
-    },
-    {
       "id": "dtquark:ancient_sapling",
       "required": false
     },
@@ -227,6 +135,130 @@
     },
     {
       "id": "dtquark:warm_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:bamboo_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:baobab_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:blackwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:blue_bioshroom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:blue_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:brimwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:cobalt_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:enchanted_birch_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:eucalyptus_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:golden_larch_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:green_bioshroom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:joshua_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:kapok_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:larch_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:mauve_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:oak_poplar_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:palm_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:pine_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:pink_bioshroom_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:pink_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:redwood_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:silver_birch_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:socotra_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:white_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:willow_sapling",
+      "required": false
+    },
+    {
+      "id": "dtru:yellow_bioshroom_sapling",
       "required": false
     },
     {
@@ -458,334 +490,6 @@
       "required": false
     },
     {
-      "id": "natures_spirit:aspen_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:beach_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:blue_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:blue_wisteria_vines",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:cattail",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:cedar_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:coconut_sprout",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:coconut_thatch",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:cypress_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:evergreen_thatch",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:fir_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:flaxen_fern",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:frigid_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:ghaf_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:joshua_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:larch_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:large_flaxen_fern",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:large_lush_fern",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:lotus_flower",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:lush_fern",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:mahogany_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:melic_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:oat_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:olive_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:orange_maple_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:palo_verde_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:pink_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:pink_wisteria_vines",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_aspen_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_beach_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_blue_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_cedar_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_cypress_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_fir_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_flaxen_fern",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_frigid_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_ghaf_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_joshua_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_larch_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_lush_fern",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_mahogany_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_melic_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_oat_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_olive_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_orange_maple_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_palo_verde_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_pink_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_purple_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_red_maple_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_redwood_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_saxaul_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_scorched_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_sedge_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_shiitake_mushroom",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_sugi_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_tiger_lily",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_white_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_willow_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:potted_yellow_maple_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:purple_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:purple_wisteria_vines",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:red_maple_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:red_moss_block",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:redwood_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:saxaul_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:scorched_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:sedge_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:shiitake_mushroom",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:sugi_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:tall_beach_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:tall_frigid_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:tall_melic_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:tall_oat_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:tall_scorched_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:tall_sedge_grass",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:tiger_lily",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:white_wisteria_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:white_wisteria_vines",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:willow_sapling",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:willow_vines",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:xeric_thatch",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:yellow_maple_sapling",
-      "required": false
-    },
-    {
       "id": "quark:ancient_sapling",
       "required": false
     },
@@ -947,6 +651,722 @@
     },
     {
       "id": "quark:yellow_blossom_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:acacia_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:alpha_dandelion",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:alpha_rose",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:alpha_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:apple_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:ashen_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:ashen_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:ashen_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:aster",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:bamboo_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:baobab_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:baobab_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:barley",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:birch_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:black_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blackwood_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blackwood_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:bladed_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:bladed_tall_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:bleeding_heart",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blue_lupine",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blue_magnolia_flowers",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blue_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blue_magnolia_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blue_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:brimwood_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:brimwood_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:brown_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cactus_flower",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cattail",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cave_hyssop",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cherry_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cobalt_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cyan_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cypress_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:daisy",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:dark_oak_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:day_lily",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:dead_pine_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:dead_pine_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:dead_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:dead_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:dead_steppe_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:dorcel",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:duskmelon",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:enchanted_birch_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:enchanted_birch_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:enchanted_birch_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:eucalyptus_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:eucalyptus_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:felicia_daisy",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:fireweed",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:flowering_lily_pad",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:flowering_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:flowering_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:frozen_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:glistering_bloom",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:golden_larch_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:golden_larch_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:gray_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:green_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:hibiscus",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:hyacinth_flowers",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:hyssop",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:joshua_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:joshua_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:jungle_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:kapok_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:kapok_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:kapok_vines",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:kapok_vines_plant",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:larch_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:larch_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:light_blue_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:light_gray_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:lime_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:magenta_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:magnolia_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mallow",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mangrove_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:maple_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:maple_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mauve_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mauve_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:meadow_sage",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:medium_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:oak_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:orange_coneflower",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:orange_maple_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:orange_maple_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:orange_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:palm_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:palm_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:pine_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:pine_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:pink_lupine",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:pink_magnolia_flowers",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:pink_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:pink_magnolia_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:pink_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:poppy_bush",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_alpha_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_apple_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_ashen_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_bamboo_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_baobab_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_blackwood_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_blue_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_brimwood_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_cobalt_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_dead_pine_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_dead_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_enchanted_birch_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_eucalyptus_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_flowering_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_golden_larch_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_joshua_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_kapok_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_larch_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_mauve_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_palm_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_pine_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_pink_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_redwood_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_silver_birch_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_small_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_socotra_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_white_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:potted_willow_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:purple_coneflower",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:purple_lupine",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:purple_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:red_lupine",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:red_maple_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:red_maple_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:red_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:redwood_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:redwood_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:salmon_poppy_bush",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:salmonberry_bush",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:sandy_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:sandy_tall_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:silver_birch_leaf_pile",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:silver_birch_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:silver_birch_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:small_desert_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:small_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:socotra_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:socotra_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:spanish_moss",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:spanish_moss_plant",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:spruce_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:steppe_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:steppe_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:steppe_tall_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:tassel",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:tsubaki",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:waratah",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:white_magnolia_flowers",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:white_magnolia_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:white_magnolia_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:white_snowbelle",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:white_trillium",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:willow_sapling",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:willow_shrub",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:wilting_trillium",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:windswept_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:yellow_lupine",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:yellow_snowbelle",
       "required": false
     },
     {
