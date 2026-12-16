@@ -34,7 +34,16 @@ public final class DynamicTreeVisualScene {
     }
 
     public static void burn(ServerLevel level, BlockPos root) {
-        if (!FireEvents.tryIgnite(level, root.above())) {
+        BlockPos trunk = root.above();
+        if (!TreeHelper.isBranch(level.getBlockState(trunk)) || FireEvents.tryIgnite(level, trunk)) {
+            throw new IllegalStateException("Expected an intact branch deferred to Dynamic Trees");
+        }
+        // Stage vanilla fire consumption. Dynamic Trees owns the branch removal and fall.
+        var area = new net.minecraft.world.phys.AABB(trunk).inflate(16);
+        var falling = com.ferreusveritas.dynamictrees.entity.FallingTreeEntity.class;
+        int before = level.getEntitiesOfClass(falling, area).size();
+        level.setBlock(trunk, Blocks.FIRE.defaultBlockState(), 3);
+        if (TreeHelper.isBranch(level.getBlockState(trunk)) || level.getEntitiesOfClass(falling, area).size() <= before) {
             throw new IllegalStateException("Visual Dynamic Tree did not fall");
         }
     }
