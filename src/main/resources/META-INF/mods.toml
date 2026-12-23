@@ -6,7 +6,7 @@ license="MIT"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-authors="Better Content"
+authors="Good Content"
 description='''Bounded wildfire and generated charred variants for vanilla and modded blocks.'''
 
 [[dependencies.${mod_id}]]
