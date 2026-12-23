@@ -43,7 +43,7 @@ public final class GeneratedAssets {
         try {
             generate(root);
         } catch (IOException exception) {
-            throw new IllegalStateException("Unable to build Better Wildfire resources", exception);
+            throw new IllegalStateException("Unable to build Smoldering & Charred Blocks resources", exception);
         }
         event.addRepositorySource(output -> {
             Pack pack = Pack.readMetaAndCreate("better_wildfire:generated",

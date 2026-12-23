@@ -51,7 +51,7 @@ public final class CharredSpriteSource implements SpriteSource {
                 output.add(spriteId(original, smoldering), () -> load(original, smoldering, resource.get()));
             }
         }
-        LOGGER.info("Better Wildfire atlas reload: {} source textures, {} generated charred/smoldering sprites",
+        LOGGER.info("Smoldering & Charred Blocks atlas reload: {} source textures, {} generated charred/smoldering sprites",
                 selected, selected * 2);
     }
 
