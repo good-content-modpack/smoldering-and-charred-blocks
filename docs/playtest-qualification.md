@@ -1,4 +1,4 @@
-# Better Wildfire — playtest qualification inventory (source only)
+# Smoldering & Charred Blocks — playtest qualification inventory (source only)
 
 **Status:** authoring inventory, not a passing qualification or proof that these source bytes are in the staged build-69 pack. No tests, builds, runtime launches or pack validation were run for this authoring pass. Build 69 is a candidate-reference label, not execution approval. Compare source commit, built JAR digest and pack manifest before attributing any result to the shipped pair. Friends' shared Lineage world has not started.
 
