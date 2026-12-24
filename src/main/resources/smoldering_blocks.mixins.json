@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.goodcontent.smolderingblocks.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "smoldering_blocks.refmap.json",
+  "mixins": ["FireBlockConsumptionMixin"],
+  "client": ["BaseFireBlockPresentationMixin", "FireBlockRenderMixin", "SpriteSourceListMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

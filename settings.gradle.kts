@@ -7,4 +7,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "better-wildfire"
+rootProject.name = "smoldering-and-charred-blocks"

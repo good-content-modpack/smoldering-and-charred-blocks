@@ -7,7 +7,7 @@ val minecraftVersion = property("minecraft_version") as String
 val forgeVersion = property("forge_version") as String
 val modId = property("mod_id") as String
 val modVersion = property("mod_version") as String
-group = "com.bettercontent"
+group = "com.goodcontent"
 version = modVersion
 base { archivesName.set(property("artifact_name") as String) }
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(17)); withSourcesJar() }
@@ -39,7 +39,7 @@ minecraft {
         create("visualHarness") {
             parent(baseClient)
             workingDirectory(project.file("run-visual-harness"))
-            property("better_wildfire.visualHarness", "true")
+            property("smoldering_blocks.visualHarness", "true")
             args("--width", "1600", "--height", "900")
             mods { create("fire_fixture") { source(fixture) } }
         }
@@ -47,7 +47,7 @@ minecraft {
             parent(baseClient)
             jvmArgs("-Xmx4G", "-XX:ActiveProcessorCount=4")
             workingDirectory(project.file("run-source-visual"))
-            property("better_wildfire.sourceVisualHarness", "true")
+            property("smoldering_blocks.sourceVisualHarness", "true")
             args("--width", "1600", "--height", "1000")
             mods { create("fire_fixture") { source(fixture) } }
         }
@@ -80,19 +80,19 @@ tasks.processResources {
 tasks.withType<JavaCompile>().configureEach { options.release.set(17) }
 tasks.withType<Test>().configureEach { useJUnitPlatform() }
 tasks.named<Jar>("jar") {
-    manifest.attributes("MixinConfigs" to "better_wildfire.mixins.json")
-    filesMatching("better_wildfire.refmap.json") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+    manifest.attributes("MixinConfigs" to "smoldering_blocks.mixins.json")
+    filesMatching("smoldering_blocks.refmap.json") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
     finalizedBy("reobfJar")
 }
 mixin {
-    add(sourceSets.main.get(), "better_wildfire.refmap.json")
-    config("better_wildfire.mixins.json")
+    add(sourceSets.main.get(), "smoldering_blocks.refmap.json")
+    config("smoldering_blocks.mixins.json")
 }
 val stageRuntimeJar by tasks.registering(Copy::class) {
     dependsOn(tasks.named("reobfJar"))
     from(layout.buildDirectory.file("reobfJar/output.jar"))
     into(layout.buildDirectory.dir("libs"))
-    rename { "better-wildfire-$modVersion.jar" }
+    rename { "smoldering-and-charred-blocks-$modVersion.jar" }
 }
 tasks.named("assemble") { dependsOn(stageRuntimeJar) }
 tasks.register("verifyFast") { group = "verification"; dependsOn(tasks.named("check")) }
@@ -109,12 +109,12 @@ tasks.register("verifyVisualHarness") { group = "verification"; dependsOn(tasks.
 // so compilation/resource processing never acquire a circular dependency.
 val syncDevMixinRefmap by tasks.registering(Copy::class) {
     dependsOn(tasks.named("compileJava"), tasks.named("processResources"))
-    from(layout.buildDirectory.file("tmp/compileJava/better_wildfire.refmap.json"))
+    from(layout.buildDirectory.file("tmp/compileJava/smoldering_blocks.refmap.json"))
     // FML's MOD_CLASSES roots include the actual main resourcesDir, not arbitrary
     // SourceSetOutput directories. Place the dev refmap on that real module root.
     into(layout.buildDirectory.dir("resources/main"))
     doLast {
-        check(layout.buildDirectory.file("resources/main/better_wildfire.refmap.json").get().asFile.isFile) {
+        check(layout.buildDirectory.file("resources/main/smoldering_blocks.refmap.json").get().asFile.isFile) {
             "Mixin annotation processor did not generate the dev refmap"
         }
     }
