@@ -305,19 +305,30 @@ public final class FireGameTests {
             if (veto.rejected != 2 || !level.getBlockState(target).is(Blocks.OAK_PLANKS)
                     || !level.getBlockState(target.above(3)).is(Blocks.OAK_PLANKS)
                     || !CharredRemnants.isRemnant(level.getBlockState(target.above(6))))
-                helper.fail("only the accepted native flaming arrow block hit may replace the target");
+                helper.fail("only the accepted native flaming arrow block hit may replace the target; vetoes=" + veto.rejected
+                        + " cancelled=" + level.getBlockState(target) + " stopped=" + level.getBlockState(target.above(3))
+                        + " allowed=" + level.getBlockState(target.above(6)) + " burning=" + allowed.isOnFire());
         } finally {
             MinecraftForge.EVENT_BUS.unregister(veto); cancelled.discard(); stopped.discard(); allowed.discard();
         }
     }
 
     private static Arrow arrow(ServerLevel level, BlockPos target) {
-        level.setBlockAndUpdate(target, Blocks.OAK_PLANKS.defaultBlockState());
+        // The fixture can intersect generated terrain above the small template. An
+        // arrow starting inside a solid goes in-ground without any Forge impact.
+        for (BlockPos lane : new BlockPos[]{target.west(2), target.west(), target}) {
+            if (level.getBlockEntity(lane) != null) throw new IllegalStateException("Occupied arrow lane " + lane);
+            level.setBlockAndUpdate(lane, lane.equals(target) ? Blocks.OAK_PLANKS.defaultBlockState() : Blocks.AIR.defaultBlockState());
+        }
         var arrow = EntityType.ARROW.create(level);
         arrow.setPos(target.getX() - 1.5, target.getY() + .5, target.getZ() + .5);
         arrow.setDeltaMovement(2.5, 0, 0);
         arrow.setNoGravity(true);
         arrow.setSecondsOnFire(5);
+        var ray = level.clip(new net.minecraft.world.level.ClipContext(arrow.position(), arrow.position().add(arrow.getDeltaMovement()),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, arrow));
+        if (ray.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK || !ray.getBlockPos().equals(target))
+            throw new IllegalStateException("Arrow lane misses target " + target + ": " + ray);
         return arrow;
     }
 
