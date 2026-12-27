@@ -4,7 +4,7 @@
   "package": "com.goodcontent.smolderingblocks.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "smoldering_blocks.refmap.json",
-  "mixins": ["FireBlockConsumptionMixin"],
+  "mixins": ["FireBlockConsumptionMixin", "LightningStrikeMixin", "AcceptedArrowHitMixin"],
   "client": ["BaseFireBlockPresentationMixin", "FireBlockRenderMixin", "SpriteSourceListMixin"],
   "injectors": { "defaultRequire": 1 }
 }

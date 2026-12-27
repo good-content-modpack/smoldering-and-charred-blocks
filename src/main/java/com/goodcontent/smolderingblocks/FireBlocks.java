@@ -1,6 +1,7 @@
 package com.goodcontent.smolderingblocks;
 
 import java.util.EnumMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.world.item.BlockItem;
@@ -24,7 +25,13 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class FireBlocks {
-    public enum Shape { GROUND, SOLID, LEAVES, SLAB, STAIRS, FENCE, FENCE_GATE, DOOR, TRAPDOOR, PLANT }
+    public enum Shape {
+        GROUND, SOLID, LEAVES, SLAB, STAIRS, FENCE, FENCE_GATE, DOOR, TRAPDOOR, PLANT;
+
+        String registryPath(boolean smoldering) {
+            return (smoldering ? "smoldering_" : "burnt_") + name().toLowerCase(Locale.ROOT);
+        }
+    }
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, BetterContentFire.ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BetterContentFire.ID);
@@ -49,7 +56,7 @@ public final class FireBlocks {
                     SMOLDERING.get(Shape.GROUND).get(), BURNT.get(Shape.GROUND).get()).build(null));
 
     private static void register(Shape shape, boolean smoldering) {
-        String name = (smoldering ? "smoldering_" : "burnt_") + shape.name().toLowerCase();
+        String name = shape.registryPath(smoldering);
         RegistryObject<Block> registered = BLOCKS.register(name, () -> create(shape, smoldering));
         (smoldering ? SMOLDERING : BURNT).put(shape, registered);
         ITEMS.register(name, () -> new BlockItem(registered.get(), new Item.Properties()));

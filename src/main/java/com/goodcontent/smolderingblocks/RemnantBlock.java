@@ -46,7 +46,7 @@ public final class RemnantBlock extends BaseEntityBlock implements SimpleWaterlo
         return new RemnantMemory(pos, state);
     }
 
-    public static BlockState source(BlockGetter world, BlockPos pos) {
+    private static RemnantMemory memory(BlockGetter world, BlockPos pos) {
         // Shape queries can run from another mod's ChunkEvent.Load/Unload callback while
         // the chunk is still being promoted or saved. A ServerLevel block-entity lookup
         // requests the chunk again and can deadlock the server during world shutdown.
@@ -57,15 +57,21 @@ public final class RemnantBlock extends BaseEntityBlock implements SimpleWaterlo
         } else {
             entity = world.getBlockEntity(pos);
         }
-        return entity instanceof RemnantMemory memory
-                ? memory.source() : Blocks.AIR.defaultBlockState();
+        return entity instanceof RemnantMemory memory ? memory : null;
+    }
+
+    public static BlockState source(BlockGetter world, BlockPos pos) {
+        var memory = memory(world, pos);
+        return memory == null ? Blocks.AIR.defaultBlockState() : memory.source();
     }
 
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        BlockState source = source(world, pos);
-        return source.isAir() ? Shapes.empty() : source.getShape(world, pos, context);
+        var memory = memory(world, pos);
+        if (memory == null) return Shapes.empty(); // unloaded chunk or client tag not yet present
+        BlockState source = memory.source();
+        return source.isAir() ? (memory.needsRecovery() ? Shapes.block() : Shapes.empty()) : source.getShape(world, pos, context);
     }
 
     @Override public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {

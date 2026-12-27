@@ -1,7 +1,6 @@
 package com.goodcontent.smolderingblocks;
 
 import com.goodcontent.smolderingblocks.gametest.FireGameTests;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -19,7 +18,6 @@ public final class BetterContentFire {
         FireBlocks.ITEMS.register(modBus);
         FireBlocks.BLOCK_ENTITIES.register(modBus);
         modBus.addListener(this::registerTests);
-        MinecraftForge.EVENT_BUS.register(FireEvents.class);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, FireConfig.SPEC);
     }
 
