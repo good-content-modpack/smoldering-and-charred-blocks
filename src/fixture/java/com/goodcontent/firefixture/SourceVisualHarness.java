@@ -58,7 +58,8 @@ public final class SourceVisualHarness {
     private static int ticks;
     private static int phase;
     private static boolean creating;
-    private static boolean preparing;
+    private static boolean preparing, ignitionRequested;
+    private static volatile boolean ignitionComplete;
     private static boolean capturePending;
     private static boolean finished;
     private static BakedModel beforeReloadModel;
@@ -96,6 +97,25 @@ public final class SourceVisualHarness {
             }
             if (samples == null || capturePending) return;
             if (phase == 0) {
+                if (!ignitionRequested) {
+                    if (samples.stream().anyMatch(sample -> !mc.level.hasChunkAt(sample.remnant)
+                            || !mc.level.hasChunkAt(sample.original) || mc.level.getBlockState(sample.remnant) != sample.source
+                            || mc.level.getBlockState(sample.original) != sample.source)) return;
+                    ignitionRequested = true;
+                    var server = mc.getSingleplayerServer();
+                    server.execute(() -> {
+                        try { ignite(server.overworld()); }
+                        catch (RuntimeException | LinkageError failure) { serverFailure = failure; }
+                    });
+                    return;
+                }
+                if (!ignitionComplete) return;
+                for (Sample sample : samples) {
+                    if (!mc.level.hasChunkAt(sample.remnant)) continue;
+                    var state = mc.level.getBlockState(sample.remnant);
+                    if (state.getBlock() instanceof RemnantBlock && !state.getValue(RemnantBlock.SMOLDERING))
+                        throw new IllegalStateException("Remnant cooled before smoldering replication: " + sample.name + " at " + sample.remnant);
+                }
                 if (!replicated(mc, true)) return;
                 probe(mc, true, "smoldering");
                 phase = 1;
@@ -165,32 +185,48 @@ public final class SourceVisualHarness {
         require(violet != null && violet != Blocks.AIR, "declared fixture violet wood is registered");
         add(names, states, "modded violet wood", violet.defaultBlockState());
         List<Sample> built = new ArrayList<>();
-        int previous = FireConfig.SMOLDER_TICKS.get();
-        FireConfig.SMOLDER_TICKS.set(240); // Fresh fixture only; scheduled production ticks finish the stage.
-        try {
-            for (int i = 0; i < states.size(); i++) {
-                int x = (i % 4) * 8 - 13;
-                int z = (i / 4) * 6 - 10;
-                BlockPos original = ORIGIN.offset(x, 1, z);
-                BlockPos remnant = original.east(3);
-                BlockState source = states.get(i);
-                for (BlockPos pos : List.of(original, remnant)) {
-                    level.setBlock(pos.below(), Blocks.GRASS_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-                    // Independent half samples are intentional; not an atomic door/tall-plant conversion test.
-                    level.setBlock(pos, source, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-                }
-                require(FireEvents.tryIgnite(level, remnant), "fixture source admitted: " + names.get(i));
-                built.add(new Sample(names.get(i), source, original, remnant));
-                label(level, original.south(1), names.get(i), "SOURCE");
-                label(level, remnant.south(1), names.get(i), "CHARRED");
-            }
-        } finally { FireConfig.SMOLDER_TICKS.set(previous); }
-        label(level, ORIGIN.offset(-1, 1, 13), "SOURCE / CHARRED", "HALVES INDEPENDENT");
+        for (int i = 0; i < states.size(); i++) {
+            int x = (i % 4) * 8 - 13;
+            int z = (i / 4) * 6 - 10;
+            BlockPos original = ORIGIN.offset(x, 1, z);
+            BlockPos remnant = original.east(3);
+            BlockState source = states.get(i);
+            for (BlockPos pos : List.of(original, remnant)) placeSource(level, pos, source);
+            built.add(new Sample(names.get(i), source, original, remnant));
+            label(level, original.south(1), names.get(i), "SOURCE");
+            label(level, remnant.south(1), names.get(i), "CHARRED");
+        }
+        label(level, ORIGIN.offset(-1, 1, 13), "SOURCE / CHARRED", "PAIRED HALVES");
         var player = level.getServer().getPlayerList().getPlayers().stream().findFirst().orElseThrow();
         player.teleportTo(level, 0.5, 240, 29, 180, 38);
         player.setNoGravity(true);
         samples = List.copyOf(built);
-        LOGGER.info(MARKER + " scene-ready samples=" + built.size() + " independent_halves=true seed=BC5012CE");
+        LOGGER.info(MARKER + " scene-ready samples=" + built.size() + " paired_halves=true seed=BC5012CE");
+    }
+
+    private static void placeSource(ServerLevel level, BlockPos pos, BlockState source) {
+        int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+        if (source.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+            boolean upper = source.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER;
+            BlockPos lower = upper ? pos.below() : pos;
+            level.setBlock(lower.below(), Blocks.GRASS_BLOCK.defaultBlockState(), flags);
+            level.setBlock(lower, source.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER), flags);
+            level.setBlock(lower.above(), source.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER), flags);
+        } else {
+            level.setBlock(pos.below(), Blocks.GRASS_BLOCK.defaultBlockState(), flags);
+            level.setBlock(pos, source, flags);
+        }
+    }
+
+    private static void ignite(ServerLevel level) {
+        for (Sample sample : samples) require(level.hasChunkAt(sample.remnant) && level.getBlockState(sample.remnant) == sample.source,
+                "acknowledged source changed: " + sample.name + " at " + sample.remnant);
+        int previous = FireConfig.SMOLDER_TICKS.get();
+        FireConfig.SMOLDER_TICKS.set(240); // Fresh fixture only; production block callbacks finish the phase.
+        try {
+            for (Sample sample : samples) require(FireEvents.tryIgnite(level, sample.remnant), "fixture source admitted: " + sample.name);
+            ignitionComplete = true;
+        } finally { FireConfig.SMOLDER_TICKS.set(previous); }
     }
 
     private static void add(List<String> names, List<BlockState> states, String name, BlockState state) {
@@ -341,8 +377,11 @@ public final class SourceVisualHarness {
     private static void capture(Minecraft mc, String filename, Runnable after) {
         if (capturePending) return;
         capturePending = true;
+        final int scene = phase;
         Screenshot.grab(mc.gameDirectory, filename, mc.getMainRenderTarget(), message -> mc.execute(() -> {
+            if (finished || !capturePending || phase != scene || serverFailure != null) return;
             try {
+                require(System.nanoTime() - started < DEADLINE_NANOS, "late screenshot callback: " + filename);
                 require(Files.isRegularFile(mc.gameDirectory.toPath().resolve("screenshots").resolve(filename)), "native screenshot written: " + filename);
                 LOGGER.info(MARKER + " captured=" + filename);
                 capturePending = false;

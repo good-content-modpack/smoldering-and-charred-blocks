@@ -17,17 +17,25 @@ import java.util.function.Function;
  */
 public final class CharredTextureDependencies {
     private final Function<ResourceLocation, JsonObject> reader;
+    private final Function<ResourceLocation, ? extends Iterable<JsonObject>> stateStack;
     private final Map<ResourceLocation, Set<ResourceLocation>> models = new HashMap<>();
     private final Set<ResourceLocation> visiting = new HashSet<>();
 
     public CharredTextureDependencies(Function<ResourceLocation, JsonObject> reader) {
+        this(reader, id -> { JsonObject state = reader.apply(id); return state == null ? Set.of() : Set.of(state); });
+    }
+
+    CharredTextureDependencies(Function<ResourceLocation, JsonObject> reader,
+                              Function<ResourceLocation, ? extends Iterable<JsonObject>> stateStack) {
         this.reader = reader;
+        this.stateStack = stateStack;
     }
 
     public Set<ResourceLocation> forBlock(ResourceLocation block) {
         Set<ResourceLocation> result = new LinkedHashSet<>();
-        JsonObject state = reader.apply(file(block, "blockstates/"));
-        if (state != null) collectModels(state, result);
+        // Native model baking composes blockstate variants across resource packs.
+        // The union is conservative: it may include shadowed variants, but not miss a live lower one.
+        for (JsonObject state : stateStack.apply(file(block, "blockstates/"))) collectModels(state, result);
         return result;
     }
 
@@ -53,8 +61,9 @@ public final class CharredTextureDependencies {
         try {
             JsonObject json = reader.apply(file(model, "models/"));
             if (json != null) {
-                if (json.has("parent")) {
-                    ResourceLocation parent = ResourceLocation.tryParse(json.get("parent").getAsString());
+                JsonElement parentValue = json.get("parent");
+                if (parentValue != null && parentValue.isJsonPrimitive() && parentValue.getAsJsonPrimitive().isString()) {
+                    ResourceLocation parent = ResourceLocation.tryParse(parentValue.getAsString());
                     if (parent != null) {
                         result.addAll(textures(parent));
                     }

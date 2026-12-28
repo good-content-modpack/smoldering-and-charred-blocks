@@ -39,9 +39,11 @@ public final class GeneratedAssets {
     }
     public static void registerPack(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
-        Path root = FMLPaths.GAMEDIR.get().resolve("cache/smoldering-and-charred-blocks/generated-assets");
+        boolean visualFixture = Boolean.getBoolean("smoldering_blocks.visualHarness");
+        Path root = FMLPaths.GAMEDIR.get().resolve("cache/smoldering-and-charred-blocks")
+                .resolve(generatedDirectory(visualFixture));
         try {
-            generate(root);
+            generate(root, visualFixture);
         } catch (IOException exception) {
             throw new IllegalStateException("Unable to build Smoldering & Charred Blocks resources", exception);
         }
@@ -55,7 +57,14 @@ public final class GeneratedAssets {
         });
     }
 
-    static void generate(Path root) throws IOException {
+    static String generatedDirectory(boolean visualFixture) {
+        // Do not adopt the legacy shared directory, which may already contain fixture overrides.
+        return visualFixture ? "generated-visual-fixture-assets" : "generated-runtime-assets";
+    }
+
+    static void generate(Path root) throws IOException { generate(root, Boolean.getBoolean("smoldering_blocks.visualHarness")); }
+
+    private static void generate(Path root, boolean visualFixture) throws IOException {
         write(root.resolve("pack.mcmeta"), "{\"pack\":{\"pack_format\":15,\"description\":\"Generated burnt block models\"}}");
         Path assets = root.resolve("assets/smoldering_blocks");
         for (FireBlocks.Shape shape : FireBlocks.Shape.values()) {
@@ -79,7 +88,7 @@ public final class GeneratedAssets {
         write(assets.resolve("lang/en_us.json"), "{\"block.smoldering_blocks.burnt_ground\":\"Burnt Ground\","
                 + "\"block.smoldering_blocks.smoldering_ground\":\"Smoldering Ground\","
                 + "\"block.smoldering_blocks.source_remnant\":\"Charred Remnant\"}");
-        if (Boolean.getBoolean("smoldering_blocks.visualHarness")) {
+        if (visualFixture) {
             Path fixture = root.resolve("assets/fire_fixture");
             write(fixture.resolve("blockstates/violet_wood.json"),
                     "{\"variants\":{\"\":{\"model\":\"fire_fixture:block/violet_wood\"}}}");

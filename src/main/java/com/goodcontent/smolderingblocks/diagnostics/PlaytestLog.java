@@ -114,9 +114,9 @@ public final class PlaytestLog {
     public synchronized void status(String side, String version, String source, Supplier<String> fields) {
         if (announced || !sink.enabled("status", "INFO")) return;
         announced = true;
-        String mode = enabled("status") ? "debug" : "normal";
+        String statusMode = enabled("status") ? "debug" : "normal";
         sink.write("status", "INFO", bounded(base("logging.status", new Context(side, "", -1, "", ""), "ready", "initialized")
-            + fields("mode", mode, "version", version, "source", source, "detail_per_minute", 120, "burst", 20,
+            + fields("status_mode", statusMode, "version", version, "source", source, "detail_per_minute", 120, "burst", 20,
                 "max_keys", 256, "max_record", MAX_RECORD, "summary_seconds", 30, "trace_focus", validFocus)
             + safeFields(fields)));
     }

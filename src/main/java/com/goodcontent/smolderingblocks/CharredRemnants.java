@@ -20,6 +20,8 @@ import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import java.util.List;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -104,6 +106,13 @@ public final class CharredRemnants {
         }
     }
 
+    /** Geometry-only admission for the extra pre-sync client sprite budget, never runtime permission. */
+    static boolean mayHaveStandardModel(BlockState state) {
+        if (isExcluded(state) || state.getBlock() instanceof TntBlock || state.getRenderShape() != RenderShape.MODEL) return false;
+        try { return ordinaryShape(state, EmptyBlockGetter.INSTANCE, BlockPos.ZERO); }
+        catch (RuntimeException unsupportedContextDependentBlock) { return false; }
+    }
+
     public static boolean tryChar(ServerLevel level, BlockPos pos) {
         if (!level.hasChunkAt(pos)) {
             FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.DEFERRED_UNLOADED); return false;
@@ -112,25 +121,62 @@ public final class CharredRemnants {
         if (!supports(source, level, pos)) {
             FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.REJECTED_SOURCE); return false;
         }
-        BlockState target = FireBlocks.REMNANT.get().defaultBlockState()
-                .setValue(RemnantBlock.SMOLDERING, true)
-                .setValue(BlockStateProperties.WATERLOGGED,
-                        source.hasProperty(BlockStateProperties.WATERLOGGED)
-                                && source.getValue(BlockStateProperties.WATERLOGGED));
-        // No destroyBlock, onCaughtFire, source loot or source block entity transfer.
-        // Store before notifying neighbours so collision/support queries see the original geometry.
-        if (!level.setBlock(pos, target, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) {
-            FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.REJECTED_WRITE); return false;
+        var first = remnant(pos, source);
+        List<Change> changes = List.of(first);
+        if (source.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+            var half = source.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF);
+            BlockPos pair = half == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
+            BlockState other = level.getBlockState(pair); // same loaded column
+            if (!other.is(source.getBlock()) || other.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == half
+                    || !supports(other, level, pair)) {
+                FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.REJECTED_SOURCE); return false;
+            }
+            changes = half == DoubleBlockHalf.LOWER ? List.of(first, remnant(pair, other)) : List.of(remnant(pair, other), first);
         }
-        if (!(level.getBlockEntity(pos) instanceof RemnantMemory memory)) {
-            FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.ABORTED_MEMORY);
-            throw new IllegalStateException("Charred remnant is missing its source memory at " + pos);
+        int stage = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+        int installed = 0;
+        int smolderDuration = FireConfig.SMOLDER_TICKS.get();
+        for (Change change : changes) {
+            if (level.getBlockState(change.pos()) != change.source() || !level.setBlock(change.pos(), change.target(), stage)) {
+                rollback(level, changes, installed, stage);
+                FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.REJECTED_WRITE); return false;
+            }
+            installed++;
+            if (!(level.getBlockEntity(change.pos()) instanceof RemnantMemory memory)) {
+                rollback(level, changes, installed, stage);
+                FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.ABORTED_MEMORY); return false;
+            }
+            memory.setSource(change.source());
+            memory.startSmoldering(level.getGameTime(), smolderDuration);
         }
-        memory.setSource(source);
-        level.sendBlockUpdated(pos, target, target, Block.UPDATE_CLIENTS);
-        level.updateNeighborsAt(pos, target.getBlock());
-        level.scheduleTick(pos, target.getBlock(), FireConfig.SMOLDER_TICKS.get());
+        // Both halves and memories are installed before notifying any neighbors.
+        for (Change change : changes) {
+            level.sendBlockUpdated(change.pos(), change.source(), change.target(), Block.UPDATE_CLIENTS);
+            for (Direction direction : Direction.values()) {
+                BlockPos neighbor = change.pos().relative(direction);
+                if (!level.hasChunkAt(neighbor)) continue;
+                level.neighborChanged(neighbor, change.source().getBlock(), change.pos());
+                level.neighborShapeChanged(direction.getOpposite(), change.target(), neighbor, change.pos(), Block.UPDATE_CLIENTS, 512);
+            }
+            level.scheduleTick(change.pos(), change.target().getBlock(), smolderDuration);
+        }
         FeatureObservation.record(RuntimeDiagnostics.LOG, FeatureObservation.Outcome.COMMITTED);
         return true;
+    }
+
+    private record Change(BlockPos pos, BlockState source, BlockState target) {}
+
+    private static Change remnant(BlockPos pos, BlockState source) {
+        return new Change(pos.immutable(), source, FireBlocks.REMNANT.get().defaultBlockState()
+                .setValue(RemnantBlock.SMOLDERING, true)
+                .setValue(BlockStateProperties.WATERLOGGED, source.hasProperty(BlockStateProperties.WATERLOGGED)
+                                && source.getValue(BlockStateProperties.WATERLOGGED)));
+    }
+
+    private static void rollback(ServerLevel level, List<Change> changes, int installed, int flags) {
+        for (int i = installed - 1; i >= 0; i--) {
+            Change change = changes.get(i);
+            if (level.getBlockState(change.pos()) == change.target()) level.setBlock(change.pos(), change.source(), flags);
+        }
     }
 }

@@ -70,6 +70,31 @@ class CharredTextureDependenciesTest {
                 new CharredTextureDependencies(files::get).forBlock(id("demo:log")));
     }
 
+    @Test void nonStringParentsDoNotHideDirectTexturesOrPoisonFollowingBlocks() {
+        var files = new HashMap<ResourceLocation,JsonObject>();
+        for (String name : Set.of("null_parent","object_parent","valid")) {
+            files.put(id("demo:blockstates/"+name+".json"),json("{\"model\":\"demo:"+name+"\"}"));
+        }
+        files.put(id("demo:models/null_parent.json"),json("{\"parent\":null,\"textures\":{\"all\":\"demo:a\"}}"));
+        files.put(id("demo:models/object_parent.json"),json("{\"parent\":{},\"textures\":{\"all\":\"demo:b\"}}"));
+        files.put(id("demo:models/valid.json"),json("{\"textures\":{\"all\":\"demo:c\"}}"));
+        var graph = new CharredTextureDependencies(files::get);
+        assertEquals(Set.of(id("demo:a")),graph.forBlock(id("demo:null_parent")));
+        assertEquals(Set.of(id("demo:b")),graph.forBlock(id("demo:object_parent")));
+        assertEquals(Set.of(id("demo:c")),graph.forBlock(id("demo:valid")));
+    }
+
+    @Test void partialHighPriorityBlockstateKeepsLowerVariantAndUsesWinningModels() {
+        var block = id("demo:blockstates/tree.json");
+        var graph = new CharredTextureDependencies(Map.of(
+                id("demo:models/old.json"), json("{\"textures\":{\"all\":\"pack:winning_old_model\"}}"),
+                id("demo:models/new.json"), json("{\"textures\":{\"all\":\"pack:new_model\"}}"))::get,
+                file -> file.equals(block) ? java.util.List.of(
+                        json("{\"variants\":{\"axis=x\":{\"model\":\"demo:old\"}}}"),
+                        json("{\"variants\":{\"axis=y\":{\"model\":\"demo:new\"}}}")) : java.util.List.of());
+        assertEquals(Set.of(id("pack:winning_old_model"), id("pack:new_model")), graph.forBlock(id("demo:tree")));
+    }
+
     @Test void absentBlockstateDoesNotTriggerBroadTextureScan() {
         assertTrue(new CharredTextureDependencies(file -> null).forBlock(id("demo:missing")).isEmpty());
     }

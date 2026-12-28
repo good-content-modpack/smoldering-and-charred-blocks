@@ -141,6 +141,16 @@ public final class FireGameTests {
         helper.getLevel().setBlock(lower.above(), source.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER), 18);
         if (!FireEvents.tryIgnite(helper.getLevel(), lower)) helper.fail("tall grass did not ignite");
         remnant(helper, lower, source);
+        remnant(helper, lower.above(), source.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER));
+        BlockPos door = lower.east(4);
+        helper.getLevel().setBlock(door.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        BlockState bottomDoor = Blocks.OAK_DOOR.defaultBlockState();
+        BlockState topDoor = bottomDoor.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER);
+        helper.getLevel().setBlock(door,bottomDoor,Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_CLIENTS);
+        helper.getLevel().setBlock(door.above(),topDoor,Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_CLIENTS);
+        if (!FireEvents.tryIgnite(helper.getLevel(),door.above())) helper.fail("complete door did not ignite from upper half");
+        remnant(helper,door,bottomDoor);
+        remnant(helper,door.above(),topDoor);
         BlockPos flower = lower.east(2);
         helper.getLevel().setBlock(flower.below(), Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL);
         helper.getLevel().setBlock(flower, Blocks.DANDELION.defaultBlockState(), Block.UPDATE_ALL);
@@ -194,6 +204,18 @@ public final class FireGameTests {
         helper.getLevel().setBlock(pos, source, Block.UPDATE_ALL);
         if (!FireEvents.tryIgnite(helper.getLevel(), pos)) helper.fail("leaves did not ignite");
         checkPendingLegacyDoors(helper, pos.above(4));
+        for (boolean smoldering : new boolean[]{false,true}) {
+            BlockPos legacyLeaf = pos.offset(smoldering ? 4 : 2,0,3);
+            Block legacyBlock = FireBlocks.block(FireBlocks.Shape.LEAVES,smoldering);
+            helper.getLevel().setBlock(legacyLeaf,legacyBlock.defaultBlockState(),Block.UPDATE_CLIENTS);
+            helper.getLevel().setBlock(legacyLeaf.below(),Blocks.OAK_LOG.defaultBlockState(),Block.UPDATE_ALL);
+            if (helper.getLevel().getBlockState(legacyLeaf).getValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE) != 1)
+                helper.fail("legacy leaves did not recognize support");
+            if (!FireEvents.tryIgnite(helper.getLevel(),legacyLeaf.below())) helper.fail("support log did not char");
+            var after = helper.getLevel().getBlockState(legacyLeaf);
+            if (!after.is(legacyBlock) || after.getValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE) <= 1)
+                helper.fail("neighbor shape update must change distance without triggering burnout");
+        }
         helper.runAfterDelay(FireConfig.SMOLDER_TICKS.get() + 5, () -> {
             remnant(helper, pos, source);
             if (helper.getLevel().getBlockState(pos).getValue(RemnantBlock.SMOLDERING)) helper.fail("scheduled finish did not run");

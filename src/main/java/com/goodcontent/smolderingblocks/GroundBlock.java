@@ -20,6 +20,11 @@ public final class GroundBlock extends BaseEntityBlock {
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new GroundMemory(pos, state); }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    @Override public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
+        super.onPlace(state, level, pos, oldState, moving);
+        if (smoldering && !oldState.is(this) && level instanceof ServerLevel server)
+            server.scheduleTick(pos, this, FireConfig.SMOLDER_TICKS.get());
+    }
     @Override public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (smoldering) FireEvents.advance(level, pos, FireBlocks.Shape.GROUND, random);
     }

@@ -1,6 +1,7 @@
 package com.goodcontent.smolderingblocks.mixin;
 
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -16,6 +17,6 @@ public abstract class FireBlockRenderMixin extends BaseFireBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.INVISIBLE;
+        return state.is(Blocks.FIRE) ? RenderShape.INVISIBLE : super.getRenderShape(state);
     }
 }

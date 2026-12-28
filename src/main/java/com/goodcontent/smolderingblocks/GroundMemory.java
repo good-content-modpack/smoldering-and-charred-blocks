@@ -7,16 +7,27 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class GroundMemory extends BlockEntity {
-    private ResourceLocation recovery = new ResourceLocation("minecraft", "dirt");
+    static final ResourceLocation DIRT = new ResourceLocation("minecraft", "dirt");
+    private static final ResourceLocation BURNT = new ResourceLocation(BetterContentFire.ID, FireBlocks.Shape.GROUND.registryPath(false));
+    private static final ResourceLocation SMOLDERING = new ResourceLocation(BetterContentFire.ID, FireBlocks.Shape.GROUND.registryPath(true));
+    private ResourceLocation recovery = DIRT;
+
+    static ResourceLocation safeRecovery(ResourceLocation target) {
+        return target == null || target.getPath().isEmpty() || BURNT.equals(target) || SMOLDERING.equals(target) ? DIRT : target;
+    }
 
     public GroundMemory(BlockPos pos, BlockState state) {
         super(FireBlocks.GROUND_MEMORY.get(), pos, state);
     }
 
+    static ResourceLocation readRecovery(CompoundTag tag) {
+        return safeRecovery(ResourceLocation.tryParse(tag.getString("Recovery")));
+    }
+
     public ResourceLocation recovery() { return recovery; }
 
     public void setRecovery(ResourceLocation target) {
-        recovery = target;
+        recovery = safeRecovery(target);
         setChanged();
     }
 
@@ -29,7 +40,6 @@ public final class GroundMemory extends BlockEntity {
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        ResourceLocation parsed = ResourceLocation.tryParse(tag.getString("Recovery"));
-        recovery = parsed == null ? new ResourceLocation("minecraft", "dirt") : parsed;
+        recovery = readRecovery(tag);
     }
 }

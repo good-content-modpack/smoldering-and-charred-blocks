@@ -89,7 +89,7 @@ public final class RemnantBlock extends BaseEntityBlock implements SimpleWaterlo
     }
 
     @Override public boolean propagatesSkylightDown(BlockState state, BlockGetter world, BlockPos pos) {
-        return true;
+        return state.getFluidState().isEmpty();
     }
 
     @Override public FluidState getFluidState(BlockState state) {
@@ -105,13 +105,26 @@ public final class RemnantBlock extends BaseEntityBlock implements SimpleWaterlo
     }
 
     @Override public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-        if (state.getValue(SMOLDERING)) {
-            world.setBlock(pos, state.setValue(SMOLDERING, false), Block.UPDATE_ALL);
-            if (world.getBlockEntity(pos) instanceof RemnantMemory memory) {
-                memory.setChanged();
-                world.sendBlockUpdated(pos, state, world.getBlockState(pos), Block.UPDATE_CLIENTS);
-            }
+        if (!state.getValue(SMOLDERING)) return;
+        RemnantMemory current = memory(world, pos);
+        int remaining = current == null ? 0 : current.smolderTicksRemaining(world.getGameTime());
+        if (remaining > 0) {
+            // An earlier block instance's scheduled callback may still own this position.
+            world.scheduleTick(pos, this, remaining);
+            return;
         }
+        finishSmoldering(world, pos, state);
+    }
+
+    static boolean finishSmoldering(ServerLevel world, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof RemnantBlock) || !state.getValue(SMOLDERING) || world.getBlockState(pos) != state) return false;
+        RemnantMemory current = memory(world, pos);
+        if (!world.setBlock(pos, state.setValue(SMOLDERING, false), Block.UPDATE_ALL)) return false;
+        if (current != null && memory(world, pos) == current) {
+            current.clearSmolderDeadline();
+            world.sendBlockUpdated(pos, state, world.getBlockState(pos), Block.UPDATE_CLIENTS);
+        }
+        return true;
     }
 
     // Smoldering can sustain vanilla spread, but the consumption hook protects the remnant itself.

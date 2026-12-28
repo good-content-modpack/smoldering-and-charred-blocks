@@ -97,8 +97,13 @@ class CharredModelTest {
     }
 
     @Test void rejectsMalformedOrDegenerateQuadInputs() {
-        assertThrows(IllegalArgumentException.class, () -> CharredModelGeometry.remap(new int[12],
-                0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0));
+        for (int length : new int[] {12, 24, 28, 36}) {
+            int[] invalid = new int[length];
+            assertFalse(CharredModelGeometry.isBlockQuad(invalid));
+            assertThrows(IllegalArgumentException.class, () -> CharredModelGeometry.remap(invalid,
+                    0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0));
+        }
+        assertTrue(CharredModelGeometry.isBlockQuad(quad()));
         assertThrows(IllegalArgumentException.class, () -> CharredModelGeometry.remap(quad(),
                 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0));
     }

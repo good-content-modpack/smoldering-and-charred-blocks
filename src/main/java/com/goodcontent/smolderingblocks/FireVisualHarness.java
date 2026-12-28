@@ -39,13 +39,24 @@ public final class FireVisualHarness {
     private static int warmupTicks;
     private static boolean creating;
     private static boolean prepared;
-    private static boolean capturePending;
+    private static boolean capturePending, failed;
+    private static int attemptTicks, sceneDeadline, captureDeadline;
     private static volatile int preparedScene = -1;
+    private static volatile Throwable sceneFailure;
+
+    private static void fail(Minecraft minecraft, String reason) {
+        if (failed) return;
+        failed = true;
+        System.err.println("FIRE_VISUAL_HARNESS failed scene=" + scene + " " + reason);
+        minecraft.stop();
+    }
 
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !Boolean.getBoolean("smoldering_blocks.visualHarness")) return;
         Minecraft minecraft = Minecraft.getInstance();
+        if (failed) return;
+        if (++attemptTicks >= 20 * 60 * 12) { fail(minecraft, "attempt deadline"); return; }
         if (!creating) {
             if (minecraft.screen != null && ++menuTicks > 40) {
                 creating = true;
@@ -64,27 +75,48 @@ public final class FireVisualHarness {
             if (++sceneTicks > 30) minecraft.stop();
             return;
         }
+        if (sceneFailure != null) { fail(minecraft, "scene preparation: " + sceneFailure); return; }
         if (!prepared) {
             prepared = true;
             int current = scene;
-            minecraft.getSingleplayerServer().execute(() -> prepareScene(
-                    minecraft.getSingleplayerServer().overworld(), current));
+            sceneDeadline = attemptTicks + 1200;
+            var server = minecraft.getSingleplayerServer();
+            server.execute(() -> {
+                try { prepareScene(server.overworld(), current); }
+                catch (RuntimeException | LinkageError failure) { sceneFailure = failure; }
+            });
             sceneTicks = 0;
+        }
+        if (attemptTicks >= sceneDeadline || capturePending && attemptTicks >= captureDeadline) {
+            fail(minecraft, "scene/screenshot deadline"); return;
         }
         if (preparedScene != scene) return;
         if (!capturePending && ++sceneTicks >= (scene == 9 ? 5 : 35)) {
             capturePending = true;
-            String name = CAPTURES[scene];
-            Screenshot.grab(minecraft.gameDirectory, name, minecraft.getMainRenderTarget(), message ->
-                    minecraft.execute(() -> {
-                        Path file = minecraft.gameDirectory.toPath().resolve("screenshots").resolve(name);
-                        if (!Files.isRegularFile(file)) throw new IllegalStateException("Missing screenshot " + name);
-                        System.out.println("FIRE_VISUAL_HARNESS captured " + file);
-                        scene++;
-                        prepared = false;
-                        capturePending = false;
-                        sceneTicks = 0;
-                    }));
+            int requested = scene;
+            captureDeadline = attemptTicks + 240;
+            String name = CAPTURES[requested];
+            try {
+                Screenshot.grab(minecraft.gameDirectory, name, minecraft.getMainRenderTarget(), message -> minecraft.execute(() -> {
+                    if (failed || !capturePending || requested != scene) return;
+                    Path root = minecraft.gameDirectory.toPath();
+                    Path file = root.resolve("screenshots").resolve(name);
+                    if (attemptTicks >= captureDeadline || !Files.isRegularFile(file, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                        fail(minecraft, "missing or late screenshot " + name); return;
+                    }
+                    System.out.println("FIRE_VISUAL_HARNESS captured " + name);
+                    scene++;
+                    prepared = false;
+                    capturePending = false;
+                    sceneTicks = 0;
+                    if (scene == CAPTURES.length) {
+                        try {
+                            Files.write(root.resolve("fire-visual-complete.txt"), List.of(CAPTURES),
+                                    java.nio.file.StandardOpenOption.CREATE_NEW);
+                        } catch (java.io.IOException failure) { fail(minecraft, "completion: " + failure); }
+                    }
+                }));
+            } catch (RuntimeException failure) { fail(minecraft, "capture: " + failure); }
         }
     }
 
@@ -180,9 +212,9 @@ public final class FireVisualHarness {
 
     private static void scorchGround(ServerLevel level, int x, int z, boolean smoldering) {
         BlockPos pos = ORIGIN.offset(x, 0, z);
-        if (FireEvents.tryIgnite(level, pos) && !smoldering) {
-            FireEvents.advance(level, pos, FireBlocks.Shape.GROUND, level.random);
-        }
+        if (!FireEvents.tryIgnite(level, pos)) throw new IllegalStateException("Unable to char scene ground: " + pos);
+        if (!smoldering && !RemnantBlock.finishSmoldering(level, pos, level.getBlockState(pos)))
+            throw new IllegalStateException("Unable to cool scene remnant: " + pos);
     }
 
     private static void scorch(ServerLevel level, int x, int y, int z) {
@@ -193,7 +225,7 @@ public final class FireVisualHarness {
         for (int y = 1; y <= 6; y++) level.setBlock(ORIGIN.offset(x, y, z),
                 Blocks.OAK_LOG.defaultBlockState(), Block.UPDATE_ALL);
         for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) for (int dy = 5; dy <= 7; dy++) {
-            if (Math.abs(dx) + Math.abs(dz) + Math.abs(dy - 6) < 5) {
+            if ((dx != 0 || dz != 0 || dy > 6) && Math.abs(dx) + Math.abs(dz) + Math.abs(dy - 6) < 5) {
                 level.setBlock(ORIGIN.offset(x + dx, dy, z + dz), Blocks.OAK_LEAVES.defaultBlockState(), Block.UPDATE_ALL);
             }
         }

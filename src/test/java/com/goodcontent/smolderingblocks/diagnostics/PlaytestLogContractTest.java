@@ -10,8 +10,13 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class PlaytestLogContractTest {
     private static final class Capture implements PlaytestLog.Sink {
         boolean debug = true, trace;
+        Boolean statusDebug;
         final List<String> messages = new ArrayList<>();
-        public boolean enabled(String category, String level) { return level.equals("INFO") || (level.equals("TRACE") ? trace : debug); }
+        public boolean enabled(String category, String level) {
+            if (level.equals("INFO")) return true;
+            if (level.equals("TRACE")) return trace;
+            return category.equals("status") && statusDebug != null ? statusDebug : debug;
+        }
         public void write(String category, String level, String message) { messages.add(level + " " + message); }
     }
     private static void check(boolean condition, String message) { if (!condition) throw new AssertionError(message); }
@@ -21,7 +26,16 @@ public final class PlaytestLogContractTest {
         log.debug("action", "try", PlaytestLog.Context.server("minecraft:overworld", 4), "rejected", "ordinary", () -> { throw new AssertionError("disabled supplier"); });
         check(sink.messages.isEmpty(), "disabled detail emitted");
         log.status("common");
-        check(sink.messages.size() == 1 && sink.messages.get(0).contains("mode=normal"), "missing disabled status");
+        check(sink.messages.size() == 1 && sink.messages.get(0).contains("status_mode=normal"), "missing disabled status");
+    }
+    @Test public void statusModeDoesNotImplyConversionMode() {
+        for (boolean statusDebug : new boolean[]{false, true}) {
+            Capture sink = new Capture(); sink.statusDebug = statusDebug; sink.debug = !statusDebug;
+            PlaytestLog log = new PlaytestLog("test_mod", sink, () -> 0L, new Properties());
+            log.status("common");
+            check(sink.messages.get(0).contains("status_mode=" + (statusDebug ? "debug" : "normal")), "incorrect status mode");
+            check(log.enabled("conversion") != statusDebug, "independent conversion level rewritten");
+        }
     }
     @Test public void globalBudgetSummariesAndTeardownDoNotRearmAllowance() {
         Capture sink = new Capture(); AtomicLong now = new AtomicLong();
@@ -110,6 +124,7 @@ public final class PlaytestLogContractTest {
         tests.disabledIsLazyAndStatusIsExplicit(); tests.globalBudgetSummariesAndTeardownDoNotRearmAllowance();
         tests.boundedCardinalityEscapingAndLength(); tests.traceRequiresValidMatchingFocusAndExpiresWithoutRearming();
         tests.concurrentProducersShareOneBudget(); tests.sourceIdentityIsBoundedAndRejectsOtherModsOrMalformedMetadata();
-        System.out.println("PlaytestLog contract: 6 cases passed");
+        tests.statusModeDoesNotImplyConversionMode();
+        System.out.println("PlaytestLog contract: 7 cases passed");
     }
 }

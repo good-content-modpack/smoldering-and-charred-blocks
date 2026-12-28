@@ -34,13 +34,37 @@ public final class CharredSpriteSource implements SpriteSource {
 
     @Override
     public void run(ResourceManager manager, Output output) {
-        CharredTextureDependencies graph = new CharredTextureDependencies(id -> readJson(manager, id));
+        CharredTextureDependencies graph = new CharredTextureDependencies(
+                id -> manager.getResource(id).map(resource -> readJson(resource, id)).orElse(null),
+                id -> manager.getResourceStack(id).stream().map(resource -> readJson(resource, id))
+                        .filter(java.util.Objects::nonNull).toList());
         Set<ResourceLocation> textures = new LinkedHashSet<>();
-        BuiltInRegistries.BLOCK.forEach(block -> {
-            if (block.getStateDefinition().getPossibleStates().stream().anyMatch(CharredRemnants::maySupport)) {
-                textures.addAll(graph.forBlock(BuiltInRegistries.BLOCK.getKey(block)));
+        var geometryOnly = new java.util.ArrayList<ResourceLocation>();
+        for (ResourceLocation id : BuiltInRegistries.BLOCK.keySet().stream().sorted().toList()) {
+            var block = BuiltInRegistries.BLOCK.get(id);
+            if (block.getStateDefinition().getPossibleStates().stream().anyMatch(CharredRemnants::maySupport))
+                textures.addAll(blockTextures(graph, id));
+            else if (geometryOnly.size() < AtlasFallbackBudget.MAX_BLOCKS
+                    && CharredRemnants.mayHaveStandardModel(block.defaultBlockState())) geometryOnly.add(id);
+        }
+        var budget = new AtlasFallbackBudget();
+        int prior = textures.size();
+        for (ResourceLocation block : geometryOnly) {
+            if (!budget.hasRoom()) break;
+            for (ResourceLocation texture : blockTextures(graph, block).stream().sorted().toList()) {
+                if (!budget.hasRoom()) break;
+                if (textures.contains(texture)) continue;
+                var resource = manager.getResource(TEXTURE_ID_CONVERTER.idToFile(texture));
+                if (resource.isEmpty()) continue;
+                try (var input = resource.get().open()) {
+                    if (budget.admit(input)) textures.add(texture);
+                } catch (IOException malformed) {
+                    LOGGER.debug("Skipping unreadable fallback charred sprite header {}", texture, malformed);
+                }
             }
-        });
+        }
+        LOGGER.debug("Charred atlas considered {} geometry-only blocks, admitted {} additional textures",
+                geometryOnly.size(), textures.size() - prior);
         int selected = 0;
         for (ResourceLocation original : textures) {
             // getResource uses the selected highest-priority resource, including its selected metadata.
@@ -55,10 +79,16 @@ public final class CharredSpriteSource implements SpriteSource {
                 selected, selected * 2);
     }
 
-    private static JsonObject readJson(ResourceManager manager, ResourceLocation id) {
-        Optional<Resource> resource = manager.getResource(id);
-        if (resource.isEmpty()) return null;
-        try (Reader reader = resource.get().openAsReader()) {
+    private static Set<ResourceLocation> blockTextures(CharredTextureDependencies graph, ResourceLocation id) {
+        try { return graph.forBlock(id); }
+        catch (RuntimeException malformedGraph) {
+            LOGGER.warn("Skipping malformed charred model graph for block {}", id, malformedGraph);
+            return Set.of();
+        }
+    }
+
+    private static JsonObject readJson(Resource resource, ResourceLocation id) {
+        try (Reader reader = resource.openAsReader()) {
             return JsonParser.parseReader(reader).getAsJsonObject();
         } catch (IOException | RuntimeException exception) {
             LOGGER.warn("Unable to inspect charred model dependency {}", id, exception);

@@ -20,6 +20,7 @@ public final class RemnantMemory extends BlockEntity {
     public static final ModelProperty<BlockState> SOURCE = new ModelProperty<>();
     private record Stored(BlockState state, Tag preserved, boolean unresolved) {}
     private volatile Stored stored = new Stored(Blocks.AIR.defaultBlockState(), null, false);
+    private long smolderDeadline;
 
     public RemnantMemory(BlockPos pos, BlockState state) {
         super(FireBlocks.REMNANT_MEMORY.get(), pos, state);
@@ -37,14 +38,28 @@ public final class RemnantMemory extends BlockEntity {
         requestModelDataUpdate();
     }
 
+    void startSmoldering(long now, int duration) {
+        smolderDeadline = SmolderDeadline.after(now, duration);
+        setChanged();
+    }
+
+    int smolderTicksRemaining(long now) { return SmolderDeadline.remaining(smolderDeadline, now); }
+
+    void clearSmolderDeadline() {
+        smolderDeadline = 0;
+        setChanged();
+    }
+
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         Stored value = stored;
         tag.put("Source", value.preserved() == null ? NbtUtils.writeBlockState(value.state()) : value.preserved().copy());
+        SmolderDeadline.write(tag, smolderDeadline);
     }
 
     @Override public void load(CompoundTag tag) {
         super.load(tag);
+        smolderDeadline = SmolderDeadline.read(tag);
         Tag raw = tag.get("Source");
         if (raw instanceof CompoundTag encoded && encoded.contains("Name", Tag.TAG_STRING)) {
             var id = ResourceLocation.tryParse(encoded.getString("Name"));

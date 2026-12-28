@@ -29,11 +29,14 @@ import net.minecraftforge.client.model.data.ModelProperty;
 public final class CharredModel implements BakedModel {
     private static final ModelProperty<Vec3> OFFSET = new ModelProperty<>();
     private static final ModelProperty<Long> SEED = new ModelProperty<>();
+    private static final ModelProperty<ModelData> SOURCE_DATA = new ModelProperty<>();
     private static final Set<ResourceLocation> MISSING = ConcurrentHashMap.newKeySet();
 
     static void clearWarnings() { MISSING.clear(); }
     private final BakedModel fallback;
     private final Map<ResourceLocation, BakedModel> models;
+    // One cache per baked model generation, keyed by canonical source state.
+    private final Map<BlockState, java.util.Optional<BakedModel>> sourceModels = new ConcurrentHashMap<>();
 
     public CharredModel(BakedModel fallback, Map<ResourceLocation, BakedModel> models) {
         this.fallback = fallback;
@@ -42,17 +45,26 @@ public final class CharredModel implements BakedModel {
 
     private BakedModel sourceModel(BlockState source) {
         if (source == null || source.isAir() || CharredRemnants.isRemnant(source)) return null;
-        BakedModel model = models.get(BlockModelShaper.stateToModelLocation(source));
-        // isCustomRenderer controls item/BEWLR presentation, not ordinary terrain quads.
-        return model == this || model instanceof CharredModel || model == null ? null : model;
+        return sourceModels.computeIfAbsent(source, state -> {
+            BakedModel model = models.get(BlockModelShaper.stateToModelLocation(state));
+            // isCustomRenderer controls item/BEWLR presentation, not ordinary terrain quads.
+            return model instanceof CharredModel ? java.util.Optional.empty() : java.util.Optional.ofNullable(model);
+        }).orElse(null);
     }
 
     @Override public ModelData getModelData(BlockAndTintGetter world, BlockPos pos, BlockState state, ModelData data) {
         BlockState source = data.get(RemnantMemory.SOURCE);
         if (source == null && world.getBlockEntity(pos) instanceof RemnantMemory memory) source = memory.source();
-        if (source == null || source.isAir()) return data;
-        return data.derive().with(RemnantMemory.SOURCE, source)
+        BakedModel original = sourceModel(source);
+        if (original == null) return data;
+        ModelData sourceData = original.getModelData(world, pos, source, ModelData.EMPTY);
+        return data.derive().with(RemnantMemory.SOURCE, source).with(SOURCE_DATA, sourceData)
                 .with(OFFSET, source.getOffset(world, pos)).with(SEED, source.getSeed(pos)).build();
+    }
+
+    private static ModelData sourceData(ModelData data) {
+        ModelData source = data.get(SOURCE_DATA);
+        return source == null ? ModelData.EMPTY : source;
     }
 
     @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
@@ -66,16 +78,18 @@ public final class CharredModel implements BakedModel {
         if (original == null || state == null) return List.of();
         Long seed = data.get(SEED);
         RandomSource selection = CharredModelGeometry.sourceRandom(seed, random);
-        List<BakedQuad> quads = original.getQuads(source, side, selection, ModelData.EMPTY, renderType);
+        List<BakedQuad> quads = original.getQuads(source, side, selection, sourceData(data), renderType);
         if (quads.isEmpty()) return quads;
         boolean smoldering = state.getValue(RemnantBlock.SMOLDERING);
         Vec3 offset = data.get(OFFSET);
         if (offset == null) offset = Vec3.ZERO;
         List<BakedQuad> result = new ArrayList<>(quads.size());
         for (BakedQuad quad : quads) {
+            int[] sourceVertices = quad.getVertices();
+            if (!CharredModelGeometry.isBlockQuad(sourceVertices)) continue;
             TextureAtlasSprite oldSprite = quad.getSprite();
             TextureAtlasSprite sprite = sprite(oldSprite, smoldering);
-            int[] vertices = CharredModelGeometry.remap(quad.getVertices(),
+            int[] vertices = CharredModelGeometry.remap(sourceVertices,
                     oldSprite.getU0(), oldSprite.getU1(), oldSprite.getV0(), oldSprite.getV1(),
                     sprite.getU0(), sprite.getU1(), sprite.getV0(), sprite.getV1(),
                     offset.x, offset.y, offset.z, sprite == oldSprite ? 0xff3a3a3a : -1);
@@ -99,12 +113,12 @@ public final class CharredModel implements BakedModel {
         BlockState source = data.get(RemnantMemory.SOURCE);
         BakedModel model = sourceModel(source);
         return model == null ? ChunkRenderTypeSet.of(RenderType.cutoutMipped())
-                : model.getRenderTypes(source, CharredModelGeometry.sourceRandom(data.get(SEED), random), ModelData.EMPTY);
+                : model.getRenderTypes(source, CharredModelGeometry.sourceRandom(data.get(SEED), random), sourceData(data));
     }
 
     @Override public TextureAtlasSprite getParticleIcon(ModelData data) {
         BakedModel model = sourceModel(data.get(RemnantMemory.SOURCE));
-        return model == null ? fallback.getParticleIcon() : sprite(model.getParticleIcon(), false);
+        return model == null ? fallback.getParticleIcon() : sprite(model.getParticleIcon(sourceData(data)), false);
     }
 
     @Override public boolean useAmbientOcclusion() { return false; }
